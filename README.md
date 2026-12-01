@@ -44,14 +44,15 @@ Detalle completo: `scripts/construct_laberinto/GUIA_CONSTRUCT3.md` (incluye cóm
 
 ## Contribuir
 
-`main` está protegida (regla en `.github/rulesets/proteger-main.json`):
+`main` está protegida por dos reglas en `.github/rulesets/`:
 
 - No se puede pushear directo a `main`: todo cambio entra por **pull request**.
-- El PR necesita **1 aprobación** de otra persona; si se pushean commits nuevos, hay que volver a aprobar.
-- El check **todos los tests** tiene que pasar antes de mergear.
+- El check **todos los tests** tiene que pasar antes de mergear, sin excepciones (`proteger-main.json`).
+- El PR necesita **1 aprobación** de otra persona; si se pushean commits nuevos, hay que volver a aprobar. Los admins del repo pueden mergear sus PRs sin aprobación (`aprobacion-main.json`).
 
-Para aplicar o actualizar la regla (requiere ser admin del repo):
+Para aplicar las reglas (requiere ser admin del repo), importarlas en Settings → Rules → Rulesets, o:
 
 ```sh
 gh api -X POST repos/natalia-cortese/proyecto-fauna/rulesets --input .github/rulesets/proteger-main.json
+gh api -X POST repos/natalia-cortese/proyecto-fauna/rulesets --input .github/rulesets/aprobacion-main.json
 ```
