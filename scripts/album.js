@@ -46,9 +46,14 @@ let quitarEscucha = null;
 let alVerFicha = null;
 let alCerrarFichaAlbum = null;
 
+export const LARGO_MAX_NOMBRE = 24;
+
 export function normalizarNombre(texto)
 {
-	return String(texto ?? "").trim().replace(/\s+/g, " ");
+	return String(texto ?? "")
+		.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF]/g, "")
+		.trim().replace(/\s+/g, " ")
+		.slice(0, LARGO_MAX_NOMBRE).trim();
 }
 
 export function claveJugador(nombre)
@@ -85,8 +90,8 @@ export function coleccionDe(nombre)
 	if (!normalizarNombre(nombre)) return new Set();
 	try
 	{
-		const raw = localStorage.getItem(claveJugador(nombre));
-		return new Set(raw ? JSON.parse(raw) : []);
+		const datos = JSON.parse(localStorage.getItem(claveJugador(nombre)) || "[]");
+		return new Set(Array.isArray(datos) ? datos.filter(id => typeof id === "string" && id.length <= 64) : []);
 	}
 	catch { return new Set(); }
 }
