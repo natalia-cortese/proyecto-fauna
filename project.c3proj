@@ -125,7 +125,8 @@
 				"items": [
 					"spriteMafalda",
 					"spriteDieguito",
-					"spritePiedrita"
+					"spritePiedrita",
+					"spriteOlita"
 				],
 				"subfolders": [],
 				"name": "personajes"
@@ -136,21 +137,25 @@
 					"TiledBackgroundChaco",
 					"Tilemap",
 					"Niebla",
-					"spriteRock",
-					"spriteSaguaro",
+					"spriteObstaculo",
+					"spritePeligro",
 					"spriteSetoBorde",
 					"spriteSetoBorde2",
 					"spriteSetoBorde3",
 					"spriteSetoHorizontal",
 					"spriteSetoL",
 					"spriteSetoPilar",
+					"spriteMuroPatagonia",
 					"spriteCruce",
 					"spriteSetoNE",
 					"spriteSetoNO",
 					"pilar_solo4x",
 					"recto_horizontal4x",
 					"recto_vertical",
-					"recto_vertical_v24x"
+					"recto_vertical_v24x",
+					"TiledBackgroundPatagoniaOceano",
+					"TiledBackgroundPatagonia",
+					"spriteIceberg"
 				],
 				"subfolders": [],
 				"name": "muros_y_tiles"
@@ -158,14 +163,17 @@
 			{
 				"items": [
 					"spriteHuida",
-					"spriteFichaAnimal"
+					"spriteFichaAnimal",
+					"spriteHuida_oceano"
 				],
 				"subfolders": [],
 				"name": "animales_libres"
 			},
 			{
 				"items": [
-					"spriteCazador"
+					"spriteCazador",
+					"spriteCazadorPatagoniaOceano1",
+					"spriteCazadorPatagoniaOceano2"
 				],
 				"subfolders": [],
 				"name": "cazadores"
@@ -188,6 +196,8 @@
 					"spriteAyudaHonda",
 					"spriteBotonAlbum",
 					"spriteBotonCerrarAlbum",
+					"spriteFlechaAlbum",
+					"spriteTituloAlbum",
 					"spriteBotonInicio",
 					"spriteBotonReintentar",
 					"spriteBotonSonido",
@@ -195,6 +205,8 @@
 					"spriteCartelNivel",
 					"spriteCartelSalida",
 					"spriteCorazon",
+					"spriteContadorLlaves",
+					"spriteControlTactil",
 					"spriteDesafioPerdido",
 					"spriteGameOverFondo",
 					"spriteMarcador",
@@ -209,7 +221,11 @@
 				"items": [
 					"spriteInicioFondo",
 					"spriteZonaPuna",
-					"spriteZonaChaco",
+					"spriteZonaNoreste",
+					"spriteZonaCuyo",
+					"spriteZonaPampeana",
+					"spriteZonaPatagonia",
+					"spriteIconoRegion",
 					"spriteBotonJugar",
 					"spriteEtiquetaNombre",
 					"textNombre"
@@ -248,7 +264,10 @@
 			"LaberintoPuna",
 			"LaberintoChaco",
 			"EndGame",
-			"Creditos"
+			"Creditos",
+			"LaberintoPatagoniaOceano",
+			"LaberintoPatagonia",
+			"LaberintoPuna2"
 		],
 		"subfolders": []
 	},
@@ -260,7 +279,10 @@
 			"LaberintoChaco",
 			"Home events",
 			"EndGame events",
-			"Creditos events"
+			"Creditos events",
+			"LaberintoPatagoniaOceano",
+			"LaberintoPatagonia",
+			"Event sheet 2"
 		],
 		"subfolders": []
 	},
@@ -279,6 +301,22 @@
 					"name": "cartelJaula.js",
 					"type": "application/javascript",
 					"sid": 262480281566996,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "controlesTactiles.js",
+					"type": "application/javascript",
+					"sid": 731946205588417,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "salidaCueva.js",
+					"type": "application/javascript",
+					"sid": 584730192648213,
 					"script-info": {
 						"purpose": "none"
 					}
@@ -343,6 +381,14 @@
 					"name": "inicio.js",
 					"type": "application/javascript",
 					"sid": 609121726223685,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "mapaRegiones.js",
+					"type": "application/javascript",
+					"sid": 483920571638214,
 					"script-info": {
 						"purpose": "none"
 					}
@@ -530,7 +576,13 @@
 							"file-info": {
 								"purpose": "none"
 							}
-						},
+						}
+					],
+					"subfolders": [],
+					"name": "pampeana"
+				},
+				{
+					"items": [
 						{
 							"name": "SonidoMapa_chaco_loop.webm",
 							"type": "audio/webm; codecs=opus",
@@ -542,6 +594,138 @@
 					],
 					"subfolders": [],
 					"name": "chaco"
+				},
+				{
+					"items": [
+						{
+							"name": "sprite_music_patagonia_oceano_loop.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 555840319405684,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_ballena.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 496007006721457,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_orca.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 809216517259240,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_estrella.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 711739315230552,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_pinguino.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 415185535577229,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_elefante_marino.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 502427638805413,
+							"file-info": {
+								"purpose": "none"
+							}
+						}
+					],
+					"subfolders": [],
+					"name": "patagonia_oceano"
+				},
+				{
+					"items": [
+						{
+							"name": "sprite_music_patagonia_loop.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 555840319405685,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_huemul.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 384549310501693,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_pudu.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 322154288174559,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_huillin.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 317442342206380,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_carpintero.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 429128133049628,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_chinchillon.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 367750886888163,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_cauquen.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 725876144070192,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_maca.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 844354900758786,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_cisne.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 102733749345842,
+							"file-info": {
+								"purpose": "none"
+							}
+						}
+					],
+					"subfolders": [],
+					"name": "patagonia"
 				}
 			]
 		},

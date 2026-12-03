@@ -5,8 +5,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { REGIONES } from "../scripts/regiones.js";
-import { ORDEN_ALBUM } from "../scripts/album.js";
+import { REGIONES, idsDeRegion, spritesDeRegion } from "../scripts/regiones.js";
+import { PAGINAS_ALBUM } from "../scripts/album.js";
 import {
 	RAIZ, PROYECTO, listarArchivos, recogerNombres, recogerJson, walk,
 	cargarObjetos, imagenDe
@@ -90,17 +90,17 @@ test("sprites de regiones.js existen como objeto o animación", () => {
 		if (s.fondo && !OBJETOS.has(s.fondo))
 			mal.push(`${region}: falta objeto de fondo ${s.fondo}`);
 		for (const anim of s.obstaculos ?? [])
-			if (!OBJETOS.get("spriteRock")?.animaciones.includes(anim))
-				mal.push(`${region}: spriteRock no tiene ${anim}`);
+			if (!OBJETOS.get("spriteObstaculo")?.animaciones.includes(anim))
+				mal.push(`${region}: spriteObstaculo no tiene ${anim}`);
 		for (const anim of s.enemigos ?? [])
 			if (!OBJETOS.get("spriteCazador")?.animaciones.includes(anim))
 				mal.push(`${region}: spriteCazador no tiene ${anim}`);
 		for (const anim of s.danio ?? [])
-			if (!OBJETOS.get("spriteSaguaro")?.animaciones.includes(anim))
-				mal.push(`${region}: spriteSaguaro no tiene ${anim}`);
+			if (!OBJETOS.get("spritePeligro")?.animaciones.includes(anim))
+				mal.push(`${region}: spritePeligro no tiene ${anim}`);
 		for (const animal of info.animales ?? [])
 		{
-			const id = `${region}_${animal}`;
+			const id = `${info.fichaPrefijo || region}_${animal}`;
 			if (!OBJETOS.get("spriteFichaAnimal")?.animaciones.includes(id))
 				mal.push(`${region}: falta ficha ${id}`);
 			if (!OBJETOS.get("spriteAlbumSlot")?.animaciones.includes(id))
@@ -110,13 +110,97 @@ test("sprites de regiones.js existen como objeto o animación", () => {
 	assert.deepEqual(mal, []);
 });
 
-test("ORDEN_ALBUM usa animaciones reales de spriteAlbumSlot", () => {
+test("las páginas del álbum usan animaciones reales y muestran todos los animales de cada región", () => {
 	const slots = OBJETOS.get("spriteAlbumSlot")?.animaciones ?? [];
 	assert.ok(slots.includes("vacio"), "spriteAlbumSlot necesita animación vacio");
-	assert.deepEqual(ORDEN_ALBUM.filter(id => id && !slots.includes(id)), []);
+	for (const { region, ids } of PAGINAS_ALBUM)
+	{
+		assert.equal(ids.length, 12);
+		assert.deepEqual(ids.filter(id => id && !slots.includes(id)), [], `página ${region}`);
+	}
+	for (const region of new Set(PAGINAS_ALBUM.map(p => p.region)))
+	{
+		const enAlbum = PAGINAS_ALBUM.filter(p => p.region === region).flatMap(p => p.ids).filter(Boolean);
+		assert.deepEqual(enAlbum.sort(), idsDeRegion(region).sort(), `${region}: faltan animales en el álbum`);
+	}
+});
+
+test("Patagonia tiene un par de hojas para el océano y otro para tierra", () => {
+	const paginas = PAGINAS_ALBUM.filter(p => p.region === "patagonia");
+	assert.equal(paginas.length, 2);
+	assert.ok(paginas[0].ids.filter(Boolean).every(id => id.startsWith("patagonia_oceano_")));
+	assert.ok(paginas[1].ids.filter(Boolean).every(id => !id.startsWith("patagonia_oceano_")));
+});
+
+test("cada animal de cada etapa tiene ficha y miniatura de álbum", () => {
+	const mal = [];
+	for (const region of Object.keys(REGIONES))
+		for (const id of idsDeRegion(region))
+		{
+			if (!OBJETOS.get("spriteFichaAnimal")?.animaciones.includes(id)) mal.push(`falta ficha ${id}`);
+			if (!OBJETOS.get("spriteAlbumSlot")?.animaciones.includes(id)) mal.push(`falta slot ${id}`);
+		}
+	assert.deepEqual(mal, []);
+});
+
+test("la jaula de cada región existe como animación de spriteJaula", () => {
+	for (const [region, info] of Object.entries(REGIONES))
+		for (const etapa of [info, ...(info.etapas ?? [])])
+			if (etapa.sprites?.jaula)
+				assert.ok(OBJETOS.get("spriteJaula")?.animaciones.includes(etapa.sprites.jaula), `${region}: spriteJaula sin ${etapa.sprites.jaula}`);
+});
+
+test("las rocas y plantas de los muros existen con su imagen", () => {
+	const mal = [];
+	for (const [region, info] of Object.entries(REGIONES))
+		for (const etapa of [info, ...(info.etapas ?? [])])
+		{
+			const muros = etapa.sprites?.muros;
+			if (!muros) continue;
+			const obj = OBJETOS.get(muros.objeto);
+			if (!obj) { mal.push(`${region}: falta ${muros.objeto}`); continue; }
+			for (const anim of [...muros.rocas, ...muros.rocasAltas, ...muros.plantas])
+			{
+				if (!obj.animaciones.includes(anim)) mal.push(`${region}: ${muros.objeto} sin ${anim}`);
+				const img = join(RAIZ, "images", `${muros.objeto}-${anim}-000.png`.toLowerCase());
+				if (!existsSync(img)) mal.push(`falta ${img}`);
+			}
+		}
+	assert.deepEqual(mal, []);
+});
+
+test("solo Patagonia tierra reemplaza los setos", () => {
+	assert.ok(spritesDeRegion("patagonia", 2).muros);
+	assert.ok(!spritesDeRegion("patagonia", 1).muros);
+	assert.ok(!spritesDeRegion("puna", 1).muros);
 });
 
 test("los layouts del proyecto existen en layouts/", () => {
 	for (const nombre of recogerNombres(PROYECTO.layouts))
 		assert.ok(existsSync(join(RAIZ, "layouts", `${nombre}.json`)), `falta layouts/${nombre}.json`);
+});
+
+test("el álbum tiene flechas y título de región donde aparece", () => {
+	const titulo = OBJETOS.get("spriteTituloAlbum");
+	for (const { region } of PAGINAS_ALBUM)
+		assert.ok(titulo?.animaciones.includes(region), `spriteTituloAlbum sin ${region}`);
+	assert.deepEqual([...(OBJETOS.get("spriteFlechaAlbum")?.animaciones ?? [])].sort(), ["derecha", "izquierda"]);
+	for (const archivo of listarArchivos(join(RAIZ, "layouts"), n => n.endsWith(".json") && !n.endsWith(".uistate.json")))
+	{
+		const texto = readFileSync(join(RAIZ, archivo), "utf8");
+		if (!texto.includes('"type": "spriteAlbum"')) continue;
+		const flechas = texto.match(/"type": "spriteFlechaAlbum"/g)?.length ?? 0;
+		assert.equal(flechas, 2, `${archivo}: ${flechas} flechas`);
+		assert.ok(texto.includes('"type": "spriteTituloAlbum"'), `${archivo} sin título`);
+	}
+});
+
+test("el álbum abre en las hojas de la etapa del laberinto", async () => {
+	const { paginaInicial } = await import("../scripts/album.js");
+	const oceano = paginaInicial("patagonia", "LaberintoPatagoniaOceano");
+	const tierra = paginaInicial("patagonia", "LaberintoPatagonia");
+	assert.ok(PAGINAS_ALBUM[oceano].ids.includes("patagonia_oceano_ballena"));
+	assert.ok(PAGINAS_ALBUM[tierra].ids.includes("patagonia_huemul"));
+	assert.equal(paginaInicial("patagonia", "Inicio"), oceano);
+	assert.equal(PAGINAS_ALBUM[paginaInicial("puna", "Inicio")].region, "puna");
 });

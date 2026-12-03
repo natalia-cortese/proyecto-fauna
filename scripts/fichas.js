@@ -7,10 +7,12 @@
 //
 // Al abrirse la ficha suena el SFX en sounds/<región>/sprite_sfx_<animal> (variable SONIDO + SONIDO_CARPETA).
 // SONIDOS sirve para un animal cuyo archivo se llama distinto (quirquincho_bola → quirquincho).
+// SIN_SONIDO lista las fichas que todavía no tienen archivo: se abren en silencio.
 
-import { agregarAnimal, tieneTodos, coleccionActual } from "./album.js";
-import { layoutDeRegion, infoRegion, REGIONES } from "./regiones.js";
-import { avanzarNivel } from "./nivel.js";
+import { agregarAnimal, coleccionActual } from "./album.js";
+import { etapaDe, claveRegion, REGIONES, carpetaSonidosDe, destinoAlCompletar, siguienteEtapa } from "./regiones.js";
+import { avanzarNivel, getNivel, getEtapa } from "./nivel.js";
+import { iniciarSalidaCueva, saliendoPorCueva } from "./salidaCueva.js";
 
 export const ANIMALES = Object.fromEntries(
 	Object.entries(REGIONES).map(([clave, info]) => [clave, info.animales ?? []])
@@ -19,6 +21,8 @@ export const ANIMALES = Object.fromEntries(
 const SONIDOS = {
 	quirquincho_bola: "quirquincho"
 };
+
+export const SIN_SONIDO = new Set([]);
 
 let region = "puna";
 let orden = [...ANIMALES.puna];
@@ -43,10 +47,16 @@ export function reiniciarFichas(runtime)
 
 export function elegirAnimales(nuevaRegion, semilla, jaulas)
 {
-	if (!ANIMALES[nuevaRegion]?.length) throw new RangeError(`No hay animales para la región "${nuevaRegion}"`);
-	region = nuevaRegion;
+	const etapa = etapaDe(nuevaRegion, getEtapa());
+	region = etapa.fichaPrefijo || etapa.clave || nuevaRegion;
+	const todosBase = etapa.animales ?? ANIMALES[region] ?? [];
+	if (!todosBase.length)
+	{
+		orden = [];
+		return;
+	}
 	const rnd = aleatorio(semilla);
-	const todos = [...ANIMALES[region]];
+	const todos = [...todosBase];
 	const ya = coleccionActual();
 	// Primero los que faltan en el álbum; si no alcanzan, completar sin repetir en este laberinto.
 	const faltan = mezclar(todos.filter(a => !ya.has(`${region}_${a}`)), rnd);
@@ -81,17 +91,29 @@ export function abrirFichaId(runtime, id)
 {
 	const ficha = runtime.objects.spriteFichaAnimal?.getFirstInstance();
 	if (!ficha || !id) return;
-	const regKey = id.includes("_") ? id.slice(0, id.indexOf("_")) : region;
-	const animalKey = id.includes("_") ? id.slice(id.indexOf("_") + 1) : id;
 	ficha.setAnimation(id);
-	const info = infoRegion(regKey);
-	runtime.globalVars.SONIDO = `sprite_sfx_${SONIDOS[animalKey] ?? animalKey}`;
+	const sonido = sonidoDeFicha(id);
+	runtime.globalVars.SONIDO = sonido.archivo;
 	if (runtime.globalVars.SONIDO_CARPETA !== undefined)
-		runtime.globalVars.SONIDO_CARPETA = info.sonidos;
+		runtime.globalVars.SONIDO_CARPETA = sonido.carpeta;
 	abierta = true;
 	runtime.globalVars.FICHA = 1;
 	if (runtime.globalVars.ALBUM !== 1) runtime.timeScale = 0;
 	mostrarHud(runtime, true);
+}
+
+// El prefijo puede tener guion bajo (patagonia_oceano_ballena), así que se busca el prefijo conocido más largo.
+export function sonidoDeFicha(id)
+{
+	const prefijos = [...new Set(Object.entries(REGIONES).flatMap(([clave, info]) =>
+		[clave, info.fichaPrefijo, ...(info.etapas ?? []).map(e => e.fichaPrefijo)]).filter(Boolean))]
+		.sort((a, b) => b.length - a.length);
+	const prefijo = prefijos.find(p => id.startsWith(`${p}_`)) ?? region;
+	const animal = id.startsWith(`${prefijo}_`) ? id.slice(prefijo.length + 1) : id;
+	return {
+		carpeta: carpetaSonidosDe(prefijo),
+		archivo: SIN_SONIDO.has(id) ? "" : `sprite_sfx_${SONIDOS[animal] ?? animal}`
+	};
 }
 
 export function cerrarFicha(runtime)
@@ -145,10 +167,11 @@ export function laberintoListoParaCueva()
 	return listoParaCueva;
 }
 
-// Cada tick: si el laberinto está completo y un personaje toca la cueva → siguiente pantalla.
+// Cada tick: si el laberinto está completo y un personaje toca la cueva, los chicos entran
+// (salidaCueva.js) y después se pasa a la siguiente pantalla.
 export function actualizarSalidaLaberinto(runtime)
 {
-	if (!listoParaCueva || saliendo || abierta || runtime.globalVars.FICHA === 1) return;
+	if (!listoParaCueva || saliendo || saliendoPorCueva() || abierta || runtime.globalVars.FICHA === 1) return;
 	if (runtime.globalVars.GAMEOVER === 1 || runtime.globalVars.ALBUM === 1) return;
 
 	const cueva = runtime.objects.spriteCueva?.getFirstInstance();
@@ -159,14 +182,14 @@ export function actualizarSalidaLaberinto(runtime)
 		const quien = runtime.objects[nombre]?.getFirstInstance();
 		if (quien && tocandoCueva(quien, cueva))
 		{
-			alCompletarLaberinto(runtime);
+			iniciarSalidaCueva(runtime, cueva, nombre, () => alCompletarLaberinto(runtime));
 			return;
 		}
 	}
 }
 
-// Al entrar a la cueva: si el álbum ya tiene todos los animales de la región → títulos;
-// si no, otro laberinto de la misma región.
+// Al entrar a la cueva: siguiente etapa, otro laberinto si faltan animales de la región,
+// el mapa si la región quedó completa, o los títulos si están todas las regiones jugables completas.
 export function alCompletarLaberinto(runtime)
 {
 	if (saliendo) return;
@@ -175,15 +198,12 @@ export function alCompletarLaberinto(runtime)
 	runtime.timeScale = 1;
 	runtime.globalVars.SEMILLA = 0;
 
-	const reg = runtime.globalVars.REGION || region;
-	const ids = (ANIMALES[reg] ?? []).map(a => `${reg}_${a}`);
-	if (tieneTodos(ids))
-		runtime.goToLayout("EndGame");
-	else
-	{
-		avanzarNivel();
-		runtime.goToLayout(layoutDeRegion(reg));
-	}
+	const reg = claveRegion(runtime.globalVars.REGION || region);
+	const coleccion = coleccionActual();
+	const etapaActual = getEtapa();
+	const proximoNivel = getNivel() + 1;
+	avanzarNivel(siguienteEtapa(reg, proximoNivel, etapaActual, coleccion) ?? etapaActual);
+	runtime.goToLayout(destinoAlCompletar(reg, proximoNivel, coleccion, etapaActual));
 }
 
 function tocandoCueva(quien, cueva)
