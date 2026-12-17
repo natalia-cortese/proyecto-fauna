@@ -97,7 +97,7 @@ export const REGIONES = {
 		sonidos: "pampeana",
 		mapaLoop: "SonidoMapa_pampeana_loop",
 		titulo: "PAMPEANA",
-		animales: ["quirquincho_bola"],
+		animales: ["quirquincho_bola", "tapir", "tortuga", "yaguarete", "mara"],
 		sprites: SPRITES_PAMPEANA
 	},
 	patagonia: {

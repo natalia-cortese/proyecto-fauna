@@ -22,7 +22,8 @@ const SONIDOS = {
 	quirquincho_bola: "quirquincho"
 };
 
-export const SIN_SONIDO = new Set([]);
+// tortuga y mara todavía no tienen SFX en assets/pendientes/: se abren en silencio.
+export const SIN_SONIDO = new Set(["pampeana_tortuga", "pampeana_mara"]);
 
 let region = "puna";
 let orden = [...ANIMALES.puna];

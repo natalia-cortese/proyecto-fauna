@@ -584,6 +584,22 @@
 							"file-info": {
 								"purpose": "none"
 							}
+						},
+						{
+							"name": "sprite_sfx_tapir.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 528691010820969,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_yaguarete.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 774907725243646,
+							"file-info": {
+								"purpose": "none"
+							}
 						}
 					],
 					"subfolders": [],
