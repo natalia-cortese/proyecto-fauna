@@ -134,6 +134,7 @@
 			{
 				"items": [
 					"TiledBackgroundPuna",
+					"TiledBackgroundChaco",
 					"Tilemap",
 					"Niebla",
 					"spriteObstaculo",
@@ -261,6 +262,7 @@
 			"Inicio",
 			"Layout 1",
 			"LaberintoPuna",
+			"LaberintoChaco",
 			"EndGame",
 			"Creditos",
 			"LaberintoPatagoniaOceano",
@@ -274,6 +276,7 @@
 			"Inicio",
 			"Event sheet 1",
 			"LaberintoPuna",
+			"LaberintoChaco",
 			"Home events",
 			"EndGame events",
 			"Creditos events",
@@ -570,6 +573,30 @@
 							"name": "sprite_sfx_quirquincho.webm",
 							"type": "audio/webm; codecs=opus",
 							"sid": 572821798755407,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "SonidoMapa_pampeana_loop.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 572821798755408,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_tapir.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 528691010820969,
+							"file-info": {
+								"purpose": "none"
+							}
+						},
+						{
+							"name": "sprite_sfx_yaguarete.webm",
+							"type": "audio/webm; codecs=opus",
+							"sid": 774907725243646,
 							"file-info": {
 								"purpose": "none"
 							}

@@ -54,8 +54,8 @@ test("una región completa vuelve al mapa si falta otra", () => {
 });
 
 test("con todas las regiones jugables completas va a la pantalla final", () => {
-	assert.equal(destinoAlCompletar("puna", 2, con("puna", "patagonia")), "EndGame");
-	assert.equal(destinoAlCompletar("patagonia", 3, con("puna", "patagonia")), "EndGame");
+	assert.equal(destinoAlCompletar("puna", 2, con("puna", "patagonia", "pampeana")), "EndGame");
+	assert.equal(destinoAlCompletar("patagonia", 3, con("puna", "patagonia", "pampeana")), "EndGame");
 });
 
 test("Patagonia solo está completa con los animales del océano y de tierra", () => {

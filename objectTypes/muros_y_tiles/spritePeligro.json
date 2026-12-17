@@ -54,10 +54,14 @@
 						"imageSpriteId": 5109401,
 						"collisionPoly": {
 							"points": [
-								0.35, 0.55,
-								0.65, 0.55,
-								0.65, 0.95,
-								0.35, 0.95
+								0.35,
+								0.55,
+								0.65,
+								0.55,
+								0.65,
+								0.95,
+								0.35,
+								0.95
 							]
 						},
 						"useCollisionPoly": true,
@@ -67,6 +71,56 @@
 				],
 				"sid": 141643753326814,
 				"name": "Iceberg",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 46,
+						"height": 86,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8150033,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 815003344556677,
+				"name": "Caraguata",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 46,
+						"height": 86,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8150044,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 815004455667788,
+				"name": "CaraguataFlor",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

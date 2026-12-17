@@ -23,6 +23,15 @@ const SPRITES_PUNA = {
 	danio: ["Default"]
 };
 
+const SPRITES_PAMPEANA = {
+	personajes: { spriteMafalda: "AnimationChaco", spriteDieguito: "AnimationChaco" },
+	huida: "Huida",
+	fondo: "TiledBackgroundChaco",
+	obstaculos: ["Tacuru", "Tronco"],
+	enemigos: ["CazadorPuna", "CazadorPuna2"],
+	danio: ["Caraguata", "CaraguataFlor"]
+};
+
 const SPRITES_OCEANO = {
 	personajes: { spriteMafalda: "AnimationOceano", spriteDieguito: "AnimationOceano" },
 	huida: "Huida_oceano",
@@ -81,13 +90,15 @@ export const REGIONES = {
 		animales: ["vicuna", "zorro_andino", "condor", "flamenco", "gato_andino", "guanaco", "puma", "taruca"],
 		sprites: SPRITES_PUNA
 	},
+	// Chaco no es una región de la Argentina: es parte de la región Pampeana, así que su laberinto
+	// (histórico "LaberintoChaco") juega acá, con el álbum y el ícono del mapa de Pampeana.
 	pampeana: {
-		layout: "LaberintoPampeana",
+		layout: "LaberintoChaco",
 		sonidos: "pampeana",
 		mapaLoop: "SonidoMapa_pampeana_loop",
 		titulo: "PAMPEANA",
-		animales: ["quirquincho_bola"],
-		sprites: SPRITES_PUNA
+		animales: ["quirquincho_bola", "tapir", "tortuga", "yaguarete", "mara"],
+		sprites: SPRITES_PAMPEANA
 	},
 	patagonia: {
 		layout: "LaberintoPatagoniaOceano",
@@ -112,7 +123,7 @@ export const REGIONES = {
 };
 
 // Regiones que se pueden elegir en el mapa de Inicio; las demás aparecen con candado.
-export const REGIONES_JUGABLES = ["puna", "patagonia"];
+export const REGIONES_JUGABLES = ["puna", "patagonia", "pampeana"];
 
 // Una región está completa cuando el álbum tiene todos sus animales (de todas sus etapas).
 export function regionCompleta(region, coleccion)
