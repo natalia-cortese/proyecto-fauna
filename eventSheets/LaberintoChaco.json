@@ -27,7 +27,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Laberinto del Chaco (NEA). Al liberar a todos hay que entrar a la cueva; alCompletarLaberinto pasa al siguiente laberinto de esta región o a EndGame."
+			"text": "Laberinto de la región Pampeana (incluye Chaco). Al liberar a todos hay que entrar a la cueva; alCompletarLaberinto pasa al siguiente laberinto de esta región o a EndGame."
 		},
 		{
 			"eventType": "block",
@@ -69,7 +69,7 @@
 					"sid": 564899320488217,
 					"parameters": {
 						"folder": "sounds",
-						"audio-file-name": "\"chaco/SonidoMapa_chaco_loop\"",
+						"audio-file-name": "\"pampeana/SonidoMapa_pampeana_loop\"",
 						"loop": "looping",
 						"volume": "-12",
 						"stereo-pan": "0",
@@ -81,13 +81,13 @@
 					"language": "javascript",
 					"script": [
 						"runtime.timeScale = 1;",
-						"runtime.globalVars.REGION = \"chaco\";",
+						"runtime.globalVars.REGION = \"pampeana\";",
 						"const JAULAS = 3;",
 						"if (!runtime.globalVars.SEMILLA)",
 						"\truntime.globalVars.SEMILLA = Math.floor(Math.random() * 1e9) + 1;",
 						"const mapa = generarMapa({ jaulas: JAULAS, semilla: runtime.globalVars.SEMILLA });",
 						"construirLaberinto(runtime, mapa);",
-						"elegirAnimales(\"chaco\", runtime.globalVars.SEMILLA, JAULAS);",
+						"elegirAnimales(\"pampeana\", runtime.globalVars.SEMILLA, JAULAS);",
 						"mostrarCartelNivel(runtime);"
 					]
 				}

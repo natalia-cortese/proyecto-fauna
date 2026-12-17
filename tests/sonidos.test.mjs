@@ -211,8 +211,8 @@ test("LaberintoPuna reproduce el loop de regiones.puna", () => {
 	assert.equal(literalAudio(play.nombre), esperado);
 });
 
-test("LaberintoChaco reproduce el loop de regiones.chaco", () => {
-	const esperado = `${REGIONES.chaco.sonidos}/${REGIONES.chaco.mapaLoop}`;
+test("LaberintoChaco reproduce el loop de regiones.pampeana", () => {
+	const esperado = `${REGIONES.pampeana.sonidos}/${REGIONES.pampeana.mapaLoop}`;
 	const play = plays.find(p => p.hoja.includes("LaberintoChaco") && String(p.tag ?? "").includes("musica"));
 	assert.ok(play, "LaberintoChaco tiene que reproducir el loop con tag musica");
 	assert.equal(literalAudio(play.nombre), esperado);

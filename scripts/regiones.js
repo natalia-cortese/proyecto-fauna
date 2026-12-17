@@ -23,7 +23,7 @@ const SPRITES_PUNA = {
 	danio: ["Default"]
 };
 
-const SPRITES_CHACO = {
+const SPRITES_PAMPEANA = {
 	personajes: { spriteMafalda: "AnimationChaco", spriteDieguito: "AnimationChaco" },
 	huida: "Huida",
 	fondo: "TiledBackgroundChaco",
@@ -90,21 +90,15 @@ export const REGIONES = {
 		animales: ["vicuna", "zorro_andino", "condor", "flamenco", "gato_andino", "guanaco", "puma", "taruca"],
 		sprites: SPRITES_PUNA
 	},
+	// Chaco no es una región de la Argentina: es parte de la región Pampeana, así que su laberinto
+	// (histórico "LaberintoChaco") juega acá, con el álbum y el ícono del mapa de Pampeana.
 	pampeana: {
-		layout: "LaberintoPampeana",
+		layout: "LaberintoChaco",
 		sonidos: "pampeana",
 		mapaLoop: "SonidoMapa_pampeana_loop",
 		titulo: "PAMPEANA",
 		animales: ["quirquincho_bola"],
-		sprites: SPRITES_PUNA
-	},
-	chaco: {
-		layout: "LaberintoChaco",
-		sonidos: "chaco",
-		mapaLoop: "SonidoMapa_chaco_loop",
-		titulo: "CHACO",
-		animales: ["quirquincho_bola"],
-		sprites: SPRITES_CHACO
+		sprites: SPRITES_PAMPEANA
 	},
 	patagonia: {
 		layout: "LaberintoPatagoniaOceano",

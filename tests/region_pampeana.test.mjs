@@ -1,4 +1,4 @@
-// test_region_chaco: nivel NEA/Chaco (layout, hoja, sprites y mapa).
+// test_region_pampeana: nivel Pampeana, incluye Chaco (layout, hoja, sprites y mapa).
 
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,11 +10,11 @@ import {
 	playMusicaHoja, jaulasDelScript, fondosDelLayout, animacionesDe, objetoExiste
 } from "./lib/regionNivel.mjs";
 
-const CLAVE = "chaco";
+const CLAVE = "pampeana";
 const ANCHO = 28;
 const ALTO = 19;
 
-describe("region_chaco", () => {
+describe("region_pampeana", () => {
 	const info = infoRegionOFalla(REGIONES, CLAVE);
 	const layout = cargarLayout(info.layout);
 	const hoja = cargarHoja(info.layout);

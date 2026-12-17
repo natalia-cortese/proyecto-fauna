@@ -576,15 +576,9 @@
 							"file-info": {
 								"purpose": "none"
 							}
-						}
-					],
-					"subfolders": [],
-					"name": "pampeana"
-				},
-				{
-					"items": [
+						},
 						{
-							"name": "SonidoMapa_chaco_loop.webm",
+							"name": "SonidoMapa_pampeana_loop.webm",
 							"type": "audio/webm; codecs=opus",
 							"sid": 572821798755408,
 							"file-info": {
@@ -593,7 +587,7 @@
 						}
 					],
 					"subfolders": [],
-					"name": "chaco"
+					"name": "pampeana"
 				},
 				{
 					"items": [
