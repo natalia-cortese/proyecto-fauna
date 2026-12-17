@@ -123,7 +123,7 @@ export const REGIONES = {
 };
 
 // Regiones que se pueden elegir en el mapa de Inicio; las demás aparecen con candado.
-export const REGIONES_JUGABLES = ["puna", "patagonia"];
+export const REGIONES_JUGABLES = ["puna", "patagonia", "pampeana"];
 
 // Una región está completa cuando el álbum tiene todos sus animales (de todas sus etapas).
 export function regionCompleta(region, coleccion)

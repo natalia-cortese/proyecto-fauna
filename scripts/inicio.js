@@ -21,12 +21,12 @@ import { regionEnMapa } from "./mapaRegiones.js";
 
 export const ZONAS = {
 	spriteZonaPuna: "puna",
-	spriteZonaPatagonia: "patagonia"
+	spriteZonaPatagonia: "patagonia",
+	spriteZonaPampeana: "pampeana"
 };
 export const ZONAS_BLOQUEADAS = {
 	spriteZonaNoreste: "noreste",
-	spriteZonaCuyo: "cuyo",
-	spriteZonaPampeana: "pampeana"
+	spriteZonaCuyo: "cuyo"
 };
 const REGIONES_HABILITADAS = new Set(REGIONES_JUGABLES);
 const ESCALA_HOVER = 1.05;
